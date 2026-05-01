@@ -1,0 +1,6 @@
+@mixin flex ($justify-content, $align-item, $gap:1rem){
+    display: flex;
+    justify-content: $justify-content;
+    align-items: $align-item;
+    gap: $gap;
+}

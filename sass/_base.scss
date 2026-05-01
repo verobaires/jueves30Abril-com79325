@@ -1,0 +1,176 @@
+@use 'variables' as *;
+@use 'mixin' as *;
+@use 'extend' as *;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Roboto", sans-serif;
+    background-color: #f3f4f6;
+    color: #1f2937;
+}
+
+.body__layout {
+    min-height: 100vh;
+    display: grid;
+    grid-template-areas:
+        "header"
+        "main"
+        "footer";
+    grid-template-rows: auto 1fr auto;
+    margin: 1rem;
+}
+
+.layout__header {
+    grid-area: header;
+}
+
+.layout__main {
+    grid-area: main;
+}
+
+.layout__footer {
+    grid-area: footer;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+//header
+.header {
+    background-color: #1f2937;
+    padding: 1rem 2rem;
+
+    .nav {
+        @include flex (space-between, center);
+
+        .nav__logo {
+            color: #f3f4f6;
+            font-family: "Poppins", sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav__list {
+            display: flex;
+            gap: 1rem;
+
+            .nav__link {
+                color: #f3f4f6;
+                padding: 0.5rem 1rem;
+                border-radius: 0.5rem;
+
+                &:hover {
+                    background-color: #3b82f6;
+                }
+            }
+        }
+
+    }
+}
+
+//hero
+.hero {
+    .hero__title {
+        font-family: "Poppins", sans-serif;
+        font-size: 2rem;
+        padding: 1rem;
+        color: orange;
+    }
+
+    .hero__img {
+        padding: 4rem 2rem;
+        margin: 1.5rem auto;
+    }
+}
+
+//card
+.cards {
+    @include flex (center, center, 2rem);
+    padding: 2rem;
+    flex-wrap: wrap;
+
+    .card {
+        @extend %card-style;
+        @extend .rojo;
+        width: 320px;
+
+        .card__img {
+            width: 100%;
+        }
+
+        .card__body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+
+            .card__title {
+                font-family: "Poppins", sans-serif;
+                margin-bottom: 1rem;
+            }
+
+            .card__text {
+                line-height: 1.6;
+                margin-bottom: 1.5rem;
+                flex-grow: 1;
+            }
+
+            .btn {
+                margin-top: auto;
+            }
+        }
+    }
+
+    //buttons
+    .btn {
+        display: inline-block;
+        background-color: #3b82f6;
+        color: #f3f4f6;
+        padding: 0.8rem 1.5rem;
+        border-radius: 0.5rem;
+
+        &:hover {
+            background-color: #2563eb;
+        }
+    }
+
+    .btn--secondary {
+        background-color: #f59e0b;
+        width: fit-content;
+        display: block;
+        margin: 0 auto;
+
+        &:hover {
+            background-color: #d97706;
+        }
+    }
+}
+
+//footer
+.footer {
+    background-color: #1f2937;
+    padding: 1rem;
+    margin-top: 2rem;
+
+    .footer__copy {
+        color: #f3f4f6;
+        text-align: center;
+        font-weight: 400;
+    }
+}
+

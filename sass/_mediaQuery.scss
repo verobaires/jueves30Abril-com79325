@@ -1,0 +1,32 @@
+@media (max-width: 768px) {
+
+    .header {
+        .nav {
+            flex-direction: column;
+        }
+
+        .nav__list {
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+    }
+
+    .hero {
+        .hero__title {
+            font-size: 2.2rem;
+        }
+    }
+
+
+    .cards {
+        padding: 1rem;
+
+        .card {
+            width: 100%;
+            max-width: 400px;
+        }
+    }
+
+
+}

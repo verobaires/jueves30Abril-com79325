@@ -1,10 +1,21 @@
+.cards .card {
+  background-color: #ffffff;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.rojo, .cards .card {
+  color: red;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
-
-/* LAYOUT GENERAL */
 
 body {
   font-family: "Roboto", sans-serif;
@@ -15,11 +26,7 @@ body {
 .body__layout {
   min-height: 100vh;
   display: grid;
-  grid-template-areas:
-    "header"
-    "main"
-    "footer";
-
+  grid-template-areas: "header" "main" "footer";
   grid-template-rows: auto 1fr auto;
   margin: 1rem;
 }
@@ -36,8 +43,6 @@ body {
   grid-area: footer;
 }
 
-/* RESET */
-
 img {
   max-width: 100%;
   display: block;
@@ -51,178 +56,127 @@ a {
   text-decoration: none;
 }
 
-/* HEADER */
-
 .header {
   background-color: #1f2937;
   padding: 1rem 2rem;
 }
-
-.nav {
+.header .nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
 }
-
-.nav__logo {
+.header .nav .nav__logo {
   color: #f3f4f6;
   font-family: "Poppins", sans-serif;
   font-size: 1.5rem;
   font-weight: 700;
 }
-
-.nav__list {
+.header .nav .nav__list {
   display: flex;
   gap: 1rem;
 }
-
-.nav__link {
+.header .nav .nav__list .nav__link {
   color: #f3f4f6;
   padding: 0.5rem 1rem;
   border-radius: 0.5rem;
-  /* transition: background-color 0.3s ease; */
 }
-
-.nav__link:hover {
+.header .nav .nav__list .nav__link:hover {
   background-color: #3b82f6;
 }
 
-/* HERO */
-
-.hero_img {
-  padding: 4rem 2rem;
-  margin: 1.5rem auto;
-}
-.hero__title {
+.hero .hero__title {
   font-family: "Poppins", sans-serif;
   font-size: 2rem;
   padding: 1rem;
   color: orange;
 }
+.hero .hero__img {
+  padding: 4rem 2rem;
+  margin: 1.5rem auto;
+}
 
-.info__title {
-  font-size: 2rem;
-  font-weight: 400;
+.cards {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+  flex-wrap: wrap;
+}
+.cards .card {
+  width: 320px;
+}
+.cards .card .card__img {
+  width: 100%;
+}
+.cards .card .card__body {
   padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
 }
-/* .hero__content {
-  max-width: 700px;
-  margin: 0 auto;
+.cards .card .card__body .card__title {
+  font-family: "Poppins", sans-serif;
+  margin-bottom: 1rem;
 }
-
-.hero__text {
-  font-size: 1.1rem;
+.cards .card .card__body .card__text {
   line-height: 1.6;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
 }
- */
-/* BUTTONS */
-
-.btn {
+.cards .card .card__body .btn {
+  margin-top: auto;
+}
+.cards .btn {
   display: inline-block;
   background-color: #3b82f6;
   color: #f3f4f6;
   padding: 0.8rem 1.5rem;
   border-radius: 0.5rem;
-  transition: background-color 0.3s ease;
 }
-
-.btn:hover {
+.cards .btn:hover {
   background-color: #2563eb;
 }
-
-.btn--secondary {
+.cards .btn--secondary {
   background-color: #f59e0b;
   width: fit-content;
   display: block;
   margin: 0 auto;
 }
-
-.btn--secondary:hover {
+.cards .btn--secondary:hover {
   background-color: #d97706;
 }
 
-/* CARDS */
-.cards {
-  display: flex;
-  gap: 2rem;
-  padding: 2rem;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.card {
-  background-color: #ffffff;
-  width: 320px;
-  border-radius: 1rem;
-  overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  display: flex;
-  flex-direction: column;
-}
-
-.card__img {
-  width: 100%;
-}
-
-.card__body {
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-}
-
-.card__title {
-  font-family: "Poppins", sans-serif;
-  margin-bottom: 1rem;
-}
-
-.card__text {
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
-  flex-grow: 1;
-}
-
-.card .btn {
-  margin-top: auto;
-}
-
-/* FOOTER */
 .footer {
   background-color: #1f2937;
   padding: 1rem;
   margin-top: 2rem;
 }
-
-.footer__copy {
+.footer .footer__copy {
   color: #f3f4f6;
   text-align: center;
   font-weight: 400;
 }
 
-/* RESPONSIVE */
-
 @media (max-width: 768px) {
-  .nav {
+  .header .nav {
     flex-direction: column;
   }
-
-  .nav__list {
+  .header .nav__list {
     flex-wrap: wrap;
     justify-content: center;
   }
-
-  .hero__title {
+  .hero .hero__title {
     font-size: 2.2rem;
   }
-
   .cards {
     padding: 1rem;
   }
-
-  .card {
+  .cards .card {
     width: 100%;
     max-width: 400px;
   }
 }
+
+/*# sourceMappingURL=estilos.css.map */
